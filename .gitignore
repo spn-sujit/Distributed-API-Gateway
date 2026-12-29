@@ -3,4 +3,5 @@ frontend/dist/
 .env
 .env.*
 !.env.example
+PROJECT_PROGRESS.md
 npm-debug.log*

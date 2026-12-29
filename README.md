@@ -1,10 +1,10 @@
 # Distributed API Gateway & Traffic Management Platform
 
-This repository will contain a Vue dashboard and independently runnable Node.js services for registering developer APIs and routing requests through a gateway.
+This repository will contain a React + Vite dashboard and independently runnable Node.js services for registering developer APIs and routing requests through a gateway.
 
 ## Repository areas
 
-- `frontend/` — Vue 3 + Vite dashboard. It will use Clerk for developer sign-in and call the Management Service through REST APIs.
+- `frontend/` — React + Vite dashboard. It will use Clerk for developer sign-in and call the Management Service through REST APIs.
 - `management/` — Express control-plane service for projects, registered APIs, origins, API keys, and traffic configuration.
 - `gateway/` — Express data-plane service for validating project requests and forwarding them to registered backends.
 - `database/migrations/` — Versioned SQL migrations for Neon PostgreSQL.
