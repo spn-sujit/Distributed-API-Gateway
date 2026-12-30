@@ -1,31 +1,78 @@
-import { Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import AuthPageLayout from './components/AuthPageLayout.jsx';
+import DeveloperMenu from './components/DeveloperMenu.jsx';
+import Icon from './components/Icon.jsx';
 import SidebarNav from './components/SidebarNav.jsx';
+import ThemeToggle from './components/ThemeToggle.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import Home from './pages/Home.jsx';
 import NotFound from './pages/NotFound.jsx';
 import Projects from './pages/Projects.jsx';
+import SignIn from './pages/SignIn.jsx';
+import SignUp from './pages/SignUp.jsx';
 import './App.css';
 
-export default function App() {
+function WorkspaceLayout() {
+  const { pathname } = useLocation();
+  const section = pathname === '/projects' ? 'Projects' : 'Overview';
+
   return (
-    <div className="app-shell min-h-screen bg-slate-50 lg:grid lg:grid-cols-[250px_minmax(0,1fr)]">
+    <div className="min-h-screen bg-rx-canvas">
       <SidebarNav />
-
-      <div className="min-w-0">
-        <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-6 sm:px-10">
-          <p className="text-sm text-slate-500">Gateway control panel</p>
-          <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">
-            Local development
-          </span>
+      <div className="min-h-screen lg:pl-64">
+        <header className="sticky top-0 z-10 flex h-[68px] items-center justify-between border-b border-rx-line bg-rx-surface/95 px-5 sm:px-8 lg:px-10">
+          <div className="flex items-center gap-2 text-sm">
+            <span className="hidden text-[10px] font-bold uppercase tracking-[0.14em] text-rx-muted sm:block">RouteX</span>
+            <Icon name="chevronRight" size={14} className="text-rx-line" />
+            <span className="text-rx-muted">Workspace</span>
+            <Icon name="chevronRight" size={14} className="text-rx-line" />
+            <span className="font-semibold text-rx-ink">{section}</span>
+          </div>
+          <div className="flex items-center gap-2.5 sm:gap-4">
+            <span className="hidden items-center gap-2 rounded-full border border-rx-line bg-rx-canvas px-2.5 py-1.5 text-[11px] font-medium text-rx-muted sm:inline-flex">
+              <span className="size-1.5 rounded-full bg-rx-success" />
+              Local environment
+            </span>
+            <ThemeToggle />
+            <DeveloperMenu />
+          </div>
         </header>
-
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Outlet />
       </div>
     </div>
+  );
+}
+
+export default function App() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const page = pathname.startsWith('/sign-in')
+      ? 'Sign In'
+      : pathname.startsWith('/sign-up')
+        ? 'Sign Up'
+        : pathname === '/dashboard'
+          ? 'Dashboard'
+          : pathname === '/projects'
+            ? 'Projects'
+            : pathname === '/'
+              ? 'Home'
+              : 'Not Found';
+
+    document.title = `${page} | RouteX`;
+  }, [pathname]);
+
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/sign-in/*" element={<AuthPageLayout mode="sign-in"><SignIn /></AuthPageLayout>} />
+      <Route path="/sign-up/*" element={<AuthPageLayout mode="sign-up"><SignUp /></AuthPageLayout>} />
+      <Route element={<WorkspaceLayout />}>
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   );
 }
