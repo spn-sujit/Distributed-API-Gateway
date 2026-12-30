@@ -7,6 +7,9 @@ export default function RouteTopologyScene() {
     let cancelled = false;
     let frameId;
     let resizeObserver;
+    let intersectionObserver;
+    let visibilityHandler;
+    let isInView = false;
     let disposeScene = () => {};
 
     import('three').then((THREE) => {
@@ -34,20 +37,20 @@ export default function RouteTopologyScene() {
 
       const topology = new THREE.Group();
       scene.add(topology);
-      scene.add(new THREE.AmbientLight(0xfff7f9, 2.15));
+      scene.add(new THREE.AmbientLight(0xfff5f0, 2));
 
-      const keyLight = new THREE.PointLight(0x7770ff, 22, 12);
+      const keyLight = new THREE.PointLight(0xb9df4e, 22, 12);
       keyLight.position.set(-2, 2.5, 3.2);
       scene.add(keyLight);
 
       const hub = new THREE.Mesh(
         new THREE.SphereGeometry(0.55, 40, 32),
         new THREE.MeshStandardMaterial({
-          color: 0x4f46e5,
-          emissive: 0x2820a5,
-          emissiveIntensity: 1.05,
-          metalness: 0.28,
-          roughness: 0.22,
+          color: 0x53643b,
+          emissive: 0x25321a,
+          emissiveIntensity: 0.9,
+          metalness: 0.36,
+          roughness: 0.26,
           transparent: true,
           opacity: 0.92,
         }),
@@ -56,21 +59,21 @@ export default function RouteTopologyScene() {
 
       const wireSphere = new THREE.Mesh(
         new THREE.SphereGeometry(0.78, 28, 20),
-        new THREE.MeshBasicMaterial({ color: 0x9993ff, wireframe: true, transparent: true, opacity: 0.17 }),
+        new THREE.MeshBasicMaterial({ color: 0xc6e98a, wireframe: true, transparent: true, opacity: 0.2 }),
       );
       topology.add(wireSphere);
 
       const orbit = new THREE.Mesh(
         new THREE.TorusGeometry(1.1, 0.008, 8, 100),
-        new THREE.MeshBasicMaterial({ color: 0x8d88ff, transparent: true, opacity: 0.22 }),
+        new THREE.MeshBasicMaterial({ color: 0xb9df4e, transparent: true, opacity: 0.34 }),
       );
       orbit.rotation.set(0.85, 0.32, 0.2);
       topology.add(orbit);
 
       const routes = [
-        { point: new THREE.Vector3(-2.05, 0.43, -0.28), color: 0x4f46e5, lift: 0.26 },
-        { point: new THREE.Vector3(1.95, 0.82, 0.18), color: 0x4338ca, lift: -0.2 },
-        { point: new THREE.Vector3(1.95, -0.9, -0.16), color: 0x16836a, lift: 0.18 },
+        { point: new THREE.Vector3(-2.05, 0.43, -0.28), color: 0xb9df4e, lift: 0.26 },
+        { point: new THREE.Vector3(1.95, 0.82, 0.18), color: 0x8bb65b, lift: -0.2 },
+        { point: new THREE.Vector3(1.95, -0.9, -0.16), color: 0x5ba990, lift: 0.18 },
       ];
 
       const travellers = [];
@@ -82,21 +85,21 @@ export default function RouteTopologyScene() {
         ]);
         const line = new THREE.Line(
           new THREE.BufferGeometry().setFromPoints(curve.getPoints(56)),
-          new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.5 }),
+          new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.56 }),
         );
         topology.add(line);
 
         const node = new THREE.Mesh(
-          new THREE.SphereGeometry(0.13, 20, 16),
-          new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.8, roughness: 0.3 }),
+          new THREE.SphereGeometry(0.115, 24, 18),
+          new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.64, roughness: 0.28, metalness: 0.2 }),
         );
         node.position.copy(point);
         topology.add(node);
 
         for (let index = 0; index < 2; index += 1) {
           const traveller = new THREE.Mesh(
-            new THREE.SphereGeometry(0.035, 10, 8),
-            new THREE.MeshBasicMaterial({ color: 0x4f46e5 }),
+            new THREE.SphereGeometry(0.035, 12, 10),
+            new THREE.MeshBasicMaterial({ color: 0xe5f3b7 }),
           );
           topology.add(traveller);
           travellers.push({ mesh: traveller, curve, offset: index * 0.48 + routeIndex * 0.11 });
@@ -144,10 +147,36 @@ export default function RouteTopologyScene() {
 
       if (!prefersReducedMotion) {
         const animate = () => {
+          if (document.hidden || !host.isConnected || host.getBoundingClientRect().width === 0) {
+            frameId = undefined;
+            return;
+          }
           draw();
           frameId = window.requestAnimationFrame(animate);
         };
-        frameId = window.requestAnimationFrame(animate);
+        const startAnimation = () => {
+          if (frameId === undefined) frameId = window.requestAnimationFrame(animate);
+        };
+        const stopAnimation = () => {
+          if (frameId !== undefined) window.cancelAnimationFrame(frameId);
+          frameId = undefined;
+        };
+        if (typeof IntersectionObserver === 'undefined') {
+          isInView = true;
+          startAnimation();
+        } else {
+          intersectionObserver = new IntersectionObserver(([entry]) => {
+            isInView = entry.isIntersecting;
+            if (isInView && !document.hidden) startAnimation();
+            else stopAnimation();
+          }, { threshold: 0.05 });
+          intersectionObserver.observe(host);
+        }
+        visibilityHandler = () => {
+          if (document.hidden) stopAnimation();
+          else if (isInView) startAnimation();
+        };
+        document.addEventListener('visibilitychange', visibilityHandler);
       }
     }).catch(() => {
       // The CSS topology stage remains visible when WebGL or the 3D module is unavailable.
@@ -157,6 +186,8 @@ export default function RouteTopologyScene() {
       cancelled = true;
       window.cancelAnimationFrame(frameId);
       resizeObserver?.disconnect();
+      intersectionObserver?.disconnect();
+      if (visibilityHandler) document.removeEventListener('visibilitychange', visibilityHandler);
       disposeScene();
     };
   }, []);

@@ -20,6 +20,7 @@ function ClerkRouter() {
       signUpUrl="/sign-up"
       signInFallbackRedirectUrl="/dashboard"
       signUpFallbackRedirectUrl="/dashboard"
+      userProfileProps={{ apiKeysProps: { hide: true } }}
     >
       <ThemeProvider>
         <App />

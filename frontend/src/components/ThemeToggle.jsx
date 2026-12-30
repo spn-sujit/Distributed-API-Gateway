@@ -11,7 +11,7 @@ export default function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={`Switch to ${nextTheme} theme`}
       title={`Switch to ${nextTheme} theme`}
-      className="grid size-9 shrink-0 place-items-center rounded-xl border border-rx-line bg-rx-surface text-rx-muted transition hover:bg-rx-canvas hover:text-rx-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rx-accent"
+      className="grid size-9 shrink-0 place-items-center rounded-lg border border-rx-line bg-rx-surface text-rx-muted transition hover:border-rx-accent/40 hover:bg-rx-canvas hover:text-rx-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rx-accent"
     >
       <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={17} />
     </button>

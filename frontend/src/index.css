@@ -1,40 +1,46 @@
 @import "tailwindcss";
 
 @theme {
-  --color-rx-canvas: #F7F6F4;
-  --color-rx-surface: #FFFFFF;
-  --color-rx-surface-raised: #FFFFFF;
-  --color-rx-ink: #000000;
-  --color-rx-muted: #777777;
-  --color-rx-line: #E9E6E2;
-  --color-rx-accent: #4F46E5;
-  --color-rx-accent-hover: #4338CA;
-  --color-rx-accent-soft: #EEF2FF;
-  --color-rx-success: #16836A;
-  --color-rx-warning: #C58A35;
-  --color-rx-success-soft: #EAF4F1;
-  --color-rx-warning-soft: #F7F0E5;
+  --color-rx-canvas: #f3f5f0;
+  --color-rx-surface: #fbfcf9;
+  --color-rx-surface-raised: #ffffff;
+  --color-rx-ink: #151812;
+  --color-rx-muted: #656a60;
+  --color-rx-line: #dce1d7;
+  --color-rx-accent: #354528;
+  --color-rx-accent-hover: #29371f;
+  --color-rx-accent-soft: #e8eddf;
+  --color-rx-success: #557b31;
+  --color-rx-warning: #8c6a2b;
+  --color-rx-success-soft: #e7eddd;
+  --color-rx-warning-soft: #f1eddf;
+  --rx-signal: #b9df4e;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
+  --rx-shadow: 0 24px 65px -44px rgb(20 25 15 / 25%);
+  --rx-grid: rgb(36 49 29 / 12%);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-rx-canvas: #101318;
-  --color-rx-surface: #181C24;
-  --color-rx-surface-raised: #20252E;
-  --color-rx-ink: #F4F5F7;
-  --color-rx-muted: #A7ADB7;
-  --color-rx-line: #303641;
-  --color-rx-accent: #9A95FF;
-  --color-rx-accent-hover: #B1ADFF;
-  --color-rx-accent-soft: #292744;
-  --color-rx-success: #61C9AA;
-  --color-rx-warning: #E6B85F;
-  --color-rx-success-soft: #1A352E;
-  --color-rx-warning-soft: #352B1B;
+  --color-rx-canvas: #0b0d0b;
+  --color-rx-surface: #121512;
+  --color-rx-surface-raised: #1a1e19;
+  --color-rx-ink: #f1f4ec;
+  --color-rx-muted: #a1a89d;
+  --color-rx-line: #2a3028;
+  --color-rx-accent: #b9df4e;
+  --color-rx-accent-hover: #c9ea67;
+  --color-rx-accent-soft: #242e19;
+  --color-rx-success: #a7ce65;
+  --color-rx-warning: #d5b45d;
+  --color-rx-success-soft: #202b19;
+  --color-rx-warning-soft: #2e2a1b;
+  --rx-signal: #c8ec60;
+  --rx-shadow: 0 24px 70px -45px rgb(0 0 0 / 70%);
+  --rx-grid: rgb(211 229 192 / 9%);
 }
 
 :root {
@@ -45,6 +51,8 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  scroll-behavior: smooth;
 }
 
 *,
@@ -60,7 +68,16 @@ body {
   background: var(--color-rx-canvas);
 }
 
+button,
+input {
+  font: inherit;
+}
+
 ::selection {
   color: var(--color-rx-ink);
   background: var(--color-rx-accent-soft);
+}
+
+#root {
+  min-height: 100vh;
 }

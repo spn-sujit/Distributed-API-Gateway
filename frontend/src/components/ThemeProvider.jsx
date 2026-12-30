@@ -1,13 +1,13 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
-const STORAGE_KEY = 'routex-theme';
+const STORAGE_KEY = 'routex-theme-v2';
 const ThemeContext = createContext(null);
 
 function readTheme() {
   try {
-    return window.localStorage.getItem(STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+    return window.localStorage.getItem(STORAGE_KEY) === 'light' ? 'light' : 'dark';
   } catch {
-    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
   }
 }
 
@@ -17,7 +17,7 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.content = theme === 'dark' ? '#101318' : '#F7F6F4';
+    if (themeColor) themeColor.content = theme === 'dark' ? '#0B0D0B' : '#F3F5F0';
     try {
       window.localStorage.setItem(STORAGE_KEY, theme);
     } catch {

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useClerk, useUser } from '@clerk/react';
 import Icon from './Icon.jsx';
+import RouteLoading from './RouteLoading.jsx';
 
 export default function DeveloperMenu({ showCompactName = false, showSignInWhenSignedOut = true }) {
   const { isLoaded, isSignedIn, user } = useUser();
@@ -30,7 +31,7 @@ export default function DeveloperMenu({ showCompactName = false, showSignInWhenS
   }, [isOpen]);
 
   if (!isLoaded) {
-    return <span className="size-9 animate-pulse rounded-full bg-rx-canvas" aria-label="Loading developer account" />;
+    return <RouteLoading compact label="" ariaLabel="Loading developer account" />;
   }
 
   if (!isSignedIn || !user) {
@@ -38,7 +39,7 @@ export default function DeveloperMenu({ showCompactName = false, showSignInWhenS
     return (
       <Link
         to="/sign-in"
-        className="rounded-lg bg-rx-accent px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-rx-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rx-accent"
+        className="rounded-lg bg-rx-accent px-3.5 py-2 text-xs font-semibold text-rx-canvas shadow-sm transition hover:bg-rx-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rx-accent"
       >
         Developer sign in
       </Link>
@@ -52,7 +53,6 @@ export default function DeveloperMenu({ showCompactName = false, showSignInWhenS
     || user.username
     || email.split('@')[0]
     || 'Developer';
-
   const handleSignOut = async () => {
     setIsSigningOut(true);
     setSignOutError('');
@@ -92,33 +92,28 @@ export default function DeveloperMenu({ showCompactName = false, showSignInWhenS
           id="developer-account-menu"
           role="menu"
           aria-label="Developer account"
-          className="absolute right-0 top-full z-30 mt-2 w-[min(19rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-rx-line bg-rx-surface-raised shadow-[0_18px_48px_-24px_rgba(0,0,0,0.24)]"
+          className="absolute right-0 top-full z-30 mt-2 w-48 overflow-hidden rounded-lg border border-rx-line bg-rx-surface-raised p-1 shadow-[0_16px_40px_-24px_rgba(0,0,0,0.4)]"
         >
-          <div className="border-b border-rx-line p-4">
-            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-rx-accent">Account details</p>
-            <div className="mt-3 flex items-center gap-3">
-              <img
-                src={user.imageUrl}
-                alt={`${name} profile`}
-                className="size-11 shrink-0 rounded-full object-cover ring-1 ring-rx-line"
-              />
-              <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-rx-ink">{name}</p>
-                <p className="mt-1 break-all text-xs leading-5 text-rx-muted">{email}</p>
-              </div>
-            </div>
-          </div>
-          {signOutError && <p role="alert" className="px-4 pt-3 text-xs text-rx-warning">{signOutError}</p>}
-          <div className="p-2">
+          {signOutError && <p role="alert" className="m-1 rounded-md bg-rx-warning-soft px-2 py-1.5 text-[10px] leading-4 text-rx-warning">{signOutError}</p>}
+          <div>
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => { setIsOpen(false); clerk.openUserProfile({ apiKeysProps: { hide: true } }); }}
+              className="flex h-10 w-full items-center gap-2.5 rounded-md px-2.5 text-left text-xs font-medium text-rx-ink transition hover:bg-rx-accent-soft hover:text-rx-accent focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-rx-accent"
+            >
+              <Icon name="user" size={15} className="shrink-0" />
+              Manage account
+            </button>
             <button
               type="button"
               role="menuitem"
               disabled={isSigningOut}
               onClick={handleSignOut}
-              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-rx-ink transition hover:bg-rx-canvas disabled:cursor-wait disabled:opacity-60"
+              className="flex h-10 w-full items-center gap-2.5 rounded-md px-2.5 text-left text-xs font-medium text-rx-ink transition hover:bg-rx-canvas focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-rx-line disabled:cursor-wait disabled:opacity-60"
             >
-              <Icon name="signOut" size={16} className="text-rx-muted" />
-              {isSigningOut ? 'Signing out...' : 'Sign out'}
+              <Icon name="signOut" size={15} className="shrink-0 text-rx-muted" />
+              {isSigningOut ? <RouteLoading compact label="Signing out" /> : 'Sign out'}
             </button>
           </div>
         </div>

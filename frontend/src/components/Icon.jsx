@@ -36,6 +36,7 @@ const iconShapes = {
     </>
   ),
   check: <path d="m5 12.5 4.5 4L19 7" />,
+  close: <path d="m6 6 12 12M18 6 6 18" />,
   route: (
     <>
       <circle cx="5" cy="6" r="2" />
@@ -67,6 +68,12 @@ const iconShapes = {
     <>
       <path d="M10 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4" />
       <path d="m14 8 4 4-4 4M18 12H9" />
+    </>
+  ),
+  user: (
+    <>
+      <circle cx="12" cy="8" r="3.5" />
+      <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
     </>
   ),
   sun: (

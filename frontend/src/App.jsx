@@ -20,19 +20,19 @@ function WorkspaceLayout() {
   return (
     <div className="min-h-screen bg-rx-canvas">
       <SidebarNav />
-      <div className="min-h-screen lg:pl-64">
-        <header className="sticky top-0 z-10 flex h-[68px] items-center justify-between border-b border-rx-line bg-rx-surface/95 px-5 sm:px-8 lg:px-10">
+      <div className="min-h-screen lg:pl-[252px]">
+        <header className="sticky top-0 z-10 flex h-[64px] items-center justify-between border-b border-rx-line/80 bg-rx-canvas/90 px-5 backdrop-blur-xl sm:px-8 lg:px-10">
           <div className="flex items-center gap-2 text-sm">
-            <span className="hidden text-[10px] font-bold uppercase tracking-[0.14em] text-rx-muted sm:block">RouteX</span>
+            <span className="hidden font-mono text-[9px] font-semibold uppercase tracking-[0.13em] text-rx-muted sm:block">RouteX</span>
             <Icon name="chevronRight" size={14} className="text-rx-line" />
             <span className="text-rx-muted">Workspace</span>
             <Icon name="chevronRight" size={14} className="text-rx-line" />
             <span className="font-semibold text-rx-ink">{section}</span>
           </div>
           <div className="flex items-center gap-2.5 sm:gap-4">
-            <span className="hidden items-center gap-2 rounded-full border border-rx-line bg-rx-canvas px-2.5 py-1.5 text-[11px] font-medium text-rx-muted sm:inline-flex">
+            <span className="hidden items-center gap-2 rounded-md border border-rx-line bg-rx-surface px-2 py-1.5 font-mono text-[9px] font-medium uppercase tracking-wide text-rx-muted sm:inline-flex">
               <span className="size-1.5 rounded-full bg-rx-success" />
-              Local environment
+              Development
             </span>
             <ThemeToggle />
             <DeveloperMenu />
