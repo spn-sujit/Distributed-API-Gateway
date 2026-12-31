@@ -1,6 +1,7 @@
 import express from 'express';
 import { clerkMiddleware } from '@clerk/express';
 import { pool } from './config/database.js';
+import backendsRoutes from './routes/backends.routes.js';
 import healthRoutes from './routes/health.routes.js';
 import projectsRoutes from './routes/projects.routes.js';
 
@@ -31,6 +32,7 @@ app.use(clerkMiddleware({
 app.use(express.json());
 app.use('/health', healthRoutes);
 app.use('/api/projects', projectsRoutes);
+app.use('/api/apis', backendsRoutes);
 
 app.use((error, _request, response, _next) => {
   if (error instanceof SyntaxError && error.status === 400 && 'body' in error) {
