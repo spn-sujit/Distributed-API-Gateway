@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "node --env-file=../.env --watch server.js",
     "start": "node --env-file=../.env server.js",
-    "test:db": "node --env-file=../.env scripts/test-database.js"
+    "test:db": "node --env-file=../.env scripts/test-database.js",
+    "test:backends": "node --env-file=../.env --test tests/backend-instances.controller.test.js",
+    "test:origins": "node --env-file=../.env --test tests/allowed-origins.controller.test.js"
   },
   "dependencies": {
     "@clerk/express": "^2.1.112",
