@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "node --env-file=../.env --watch server.js",
     "start": "node --env-file=../.env server.js",
-    "test:api-key-validation": "node --env-file=../.env --test tests/api-key-validation.test.js"
+    "test:api-key-validation": "node --env-file=../.env --test tests/api-key-validation.test.js",
+    "test:proxy": "node --env-file=../.env --test tests/proxy.controller.test.js"
   },
   "dependencies": {
     "express": "^5.3.0",

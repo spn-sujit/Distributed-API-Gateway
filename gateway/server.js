@@ -3,13 +3,14 @@ import { pool } from './config/database.js';
 import { closeRedis, connectRedis, redisClient } from './config/redis.js';
 import { createApiKeyValidationMiddleware } from './middleware/validate-api-key.js';
 import healthRoutes from './routes/health.routes.js';
+import { createProxyRoutes } from './routes/proxy.routes.js';
 
 const app = express();
 const validateApiKey = createApiKeyValidationMiddleware({ pool, redisClient });
 app.disable('x-powered-by');
-app.use(express.json());
 app.use('/health', healthRoutes);
 app.use(validateApiKey);
+app.use(createProxyRoutes({ pool }));
 
 app.use((_req, res) => {
   res.status(404).json({ error: 'Route not found.' });
