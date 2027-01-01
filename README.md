@@ -1,54 +1,26 @@
 # RouteX
 
-### Distributed API Gateway & Traffic Management Platform
+**Distributed API Gateway & Traffic Management Platform**
 
-RouteX is a distributed API Gateway platform designed to simplify backend API management and request routing.
+RouteX provides a dashboard and backend services for registering APIs and routing requests through a Gateway.
 
-It allows developers to register their backend APIs and route incoming client requests through a centralized gateway instead of exposing their backend services directly.
+## Service documentation
 
-The platform aims to provide a unified layer for API management, secure request handling, traffic control, and backend communication.
+- [Frontend](frontend/README.md)
+- [Management Service](management/README.md)
+- [Gateway Service](gateway/README.md)
+- [Demo Backend 1](demo-backend-1/README.md)
+- [Demo Backend 2](demo-backend-2/README.md)
 
-**Core Idea:** Developers connect their backend services to RouteX, and RouteX manages how incoming API requests reach those services.
+## Local services
 
-## Gateway request forwarding
+| Service | Default address |
+| --- | --- |
+| Frontend | `http://127.0.0.1:5173` |
+| Management Service | `http://127.0.0.1:5000` |
+| Demo Backend 1 | `http://127.0.0.1:5001` |
+| Demo Backend 2 | `http://127.0.0.1:5003` |
+| Gateway Service | `http://127.0.0.1:4100` |
+| Redis | `127.0.0.1:6379` |
 
-The Gateway listens on `http://127.0.0.1:4100`. Its public health check is:
-
-```http
-GET /health
-```
-
-All other requests must include a valid `x-api-key` header. After validating the key, the Gateway uses its project ID to find an active registered API whose `route_prefix` matches the incoming path. If multiple prefixes match, the most specific prefix is selected.
-
-The Gateway then selects the earliest-created active backend registered for that API. It removes the matched route prefix from the path, joins the remaining path to the backend's `base_url`, and forwards the HTTP method, query string, request body, and applicable headers. The `x-api-key` header and hop-by-hop headers are not forwarded to the backend.
-
-For example, if an API has the prefix `/v1`, its backend URL is `http://localhost:5001/service`, and the incoming request is `/v1/orders?status=open`, the Gateway forwards it to `http://localhost:5001/service/orders?status=open`.
-
-Current Gateway responses for routing failures:
-
-- `401` — the API key is missing or invalid.
-- `404` — no active registered API matches the request path.
-- `503` — routing data is unavailable or the API has no active backend.
-- `502` — the registered backend cannot be reached.
-
-The Gateway currently uses one active backend per request. Load balancing, retries, rate limiting, and response caching are not implemented yet.
-
-## Run the Gateway locally
-
-The Gateway reads environment variables from the root `.env` file. It needs `DATABASE_URL` and either `REDIS_URL` or the Redis connection settings used by the project (`REDIS_PASSWORD`, with optional `REDIS_HOST` and `REDIS_PORT`). The Gateway checks both Neon PostgreSQL and Redis during startup.
-
-Start Redis from the repository root, then start the Gateway:
-
-```sh
-docker compose up -d redis
-cd gateway
-npm install
-npm run dev
-```
-
-Run the focused Gateway tests from `gateway/`:
-
-```sh
-npm run test:proxy
-npm run test:api-key-validation
-```
+Each service README describes its current functionality, environment needs, commands, and available tests. Project environment values are read from the root `.env` file where configured. Keep secrets in `.env`; do not commit it.
